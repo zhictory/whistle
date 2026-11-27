@@ -1,0 +1,21 @@
+{
+  "name": "whistle.proxy-badge",
+  "version": "1.0.0",
+  "description": "在页面左下角显示 whistle 代理标识（可折叠）的轻量插件",
+  "keywords": [
+    "whistle",
+    "whistle-plugin",
+    "proxy",
+    "badge",
+    "debug"
+  ],
+  "homepage": "https://github.com/zhictory/whistle",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhictory/whistle.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">= 6"
+  }
+}
