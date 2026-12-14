@@ -455,12 +455,12 @@
 }
 
 .w-export-dialog .modal-dialog,
-.w-choose-file-type .modal-dialog {
+.w-choose-type .modal-dialog {
   width: min(540px, calc(100vw - 24px));
 }
 
 .w-export-dialog .modal-body,
-.w-choose-file-type .modal-body {
+.w-choose-type .modal-body {
   padding: 20px;
   background: var(--morandi-surface);
 }
@@ -515,7 +515,7 @@
   line-height: 1.5;
 }
 
-.w-choose-file-type .modal-footer {
+.w-choose-type .modal-footer {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;

@@ -56,6 +56,7 @@ require('../css/skins/looseleaf.css');
 require('../css/bootstrap-controls.css');
 require('../css/responsive-dialogs.css');
 require('../css/ui-consistency.css');
+var Input = require('./input');
 
 var TEMP_LINK_RE = /^(?:[\w-]+:\/\/)?<?temp(?:\/([\da-z]{64}|blank))?(?:\.[\w-]+)?>?$/;
 var FILE_PATH_RE = /^(?:[\w-]+:\/\/)?<?((?:[a-z]:[\\/]|\/).+)>?$/i;
@@ -206,7 +207,7 @@ globalWin.showWhistleMessage = function(options) {
   message[options.level || options.type || 'info'](options.text || options.msg || options.message);
 };
 
-globalWin.showWhistleWebUI = function(name) {
+globalWin.showWhistleWebUI = globalWin.showWhistlePage = function(name) {
   name = isStr(name) ? name.toLowerCase() : '';
   if (TABS.indexOf(name) !== -1) {
     trigger('show' + util.upperFirst(name));
@@ -850,8 +851,7 @@ var Index = React.createClass({
   },
   reloadData: function (quite) {
     var self = this;
-    var dialog = $('.w-reload-data-tips').closest('.w-confirm-reload');
-    var name = dialog.find('.w-reload-data-tips').attr('data-name');
+    var name = $(self.refs.reloadTips).attr('data-name');
     var isRules = name === 'rules';
     quite = quite === true;
     var handleResponse = function (data, xhr) {
@@ -913,7 +913,7 @@ var Index = React.createClass({
     var self = this;
     var dialog = self.refs.confirmReload;
     clearTimeout(self.reloadTimer);
-    var tips = $('.w-reload-data-tips');
+    var tips = $(self.refs.reloadTips);
     tips.attr('data-name', self.state.name);
     if (!force && !dialog.isVisible()) {
       self.reloadTimer = setTimeout(self.reloadDataQuite, 1000);
@@ -2416,7 +2416,7 @@ var Index = React.createClass({
     this.refs.exportDialog.show('valuesSettings', this.getValuesSettings());
   },
   getInputValue: function () {
-    return formatFilename(this.refs.sessionsName.value.trim());
+    return formatFilename(this.state.filename.trim());
   },
   filterFilename: function (e) {
     this.setState({ filename: formatFilename(e.target.value) });
@@ -3713,8 +3713,9 @@ var Index = React.createClass({
       return;
     }
     var self = this;
-    var name = self.refs.sessionsName.value.trim();
-    self.exportSessions(self.state.exportFileType, name, self.state.selectedSessions);
+    var state = self.state;
+    var name = state.filename.trim();
+    self.exportSessions(state.exportFileType, name, state.selectedSessions);
     self.hideExportDialog();
   },
   exportAll: function () {
@@ -4660,13 +4661,13 @@ var Index = React.createClass({
           onEnableHttps={self.interceptHttpsConnects}
           onEnableHttp2={self.enableHttp2}
         />
-        <Dialog ref="chooseFileType" wstyle="w-choose-file-type" onClose={self.onCloseChooseFileType}>
+        <Dialog ref="chooseFileType" wstyle="w-choose-type" onClose={self.onCloseChooseFileType}>
           <ModalHeader>Export Sessions</ModalHeader>
           <div className="modal-body">
             <div className="w-choose-file-type-label">
               <span className="w-export-field-label">Save as</span>
               <div className="input-group w-export-filename-group">
-                <input
+                <Input
                   ref="sessionsName"
                   value={state.filename}
                   onChange={self.filterFilename}
@@ -4726,7 +4727,7 @@ var Index = React.createClass({
           <div className="modal-body">
             <label>
               Times:
-              <input
+              <Input
                 ref="replayCount"
                 placeholder={'1-' + MAX_REPEAT_TIMES}
                 onKeyDown={replayRepeat}
@@ -4785,10 +4786,10 @@ var Index = React.createClass({
             </a>
           </div>
         </Dialog>
-        <Dialog ref="confirmReload" wstyle="w-confirm-reload">
+        <Dialog ref="confirmReload" wstyle="w-reload">
           <div className="modal-body">
             <CloseBtn />
-            <div className="w-reload-data-tips"></div>
+            <div ref="reloadTips" />
           </div>
           <div className="modal-footer">
             <button

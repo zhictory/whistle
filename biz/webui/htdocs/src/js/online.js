@@ -668,9 +668,14 @@ var Online = React.createClass({
         onClick={self.showServerInfo}
       >
         <Icon name="stats" />
-        {server ? "Online" : "Offline"}
-        {server.dns ? <span>{server.doh ? "(DoH)" : server.r6 ? "(IPv6)" : "(IPv4)"}</span> : server.ipv6Only ? "(IPv6)" : null}
-        <Dialog ref="confirmReload" wstyle="w-confirm-reload w-confirm-reload-global">
+        {server ? 'Online' : 'Offline'}
+        {server.dns ? (
+          <span>{server.doh ? '(DoH)' : server.r6 ? '(IPv6)' : '(IPv4)'}</span>
+        ) : (server.ipv6Only ? '(IPv6)' : null)}
+        <Dialog
+          ref="confirmReload"
+          wstyle="w-reload w-reload-global"
+        >
           <div className="modal-body">
             <CloseBtn />
             The proxy has been modified.

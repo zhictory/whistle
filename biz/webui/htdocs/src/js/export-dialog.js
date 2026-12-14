@@ -4,6 +4,7 @@ var ShareViaUrlBtn = require('./share-via-url-btn');
 var util = require('./util');
 var ModalHeader = require('./modal-header');
 var ModalFooter = require('./modal-footer');
+var Input = require('./input');
 
 function getDefaultSuffix(name) {
   return name === 'console' || name === 'server' ? '.log' : '.txt';
@@ -36,7 +37,7 @@ var ExportDialog = React.createClass({
     });
   },
   getInputValue: function() {
-    return util.formatFilename(this.refs.input.value.trim());
+    return util.formatFilename(this.state.filename.trim());
   },
   getFilename: function () {
     var name = this.state.name;
@@ -89,7 +90,7 @@ var ExportDialog = React.createClass({
     }
     self.hide();
     util.download(data, self.getFilename());
-    self.refs.input.value = '';
+    self.setState({ filename: '' });
   },
   filterFilename: function (e) {
     var filename = util.formatFilename(e.target.value);
@@ -101,7 +102,7 @@ var ExportDialog = React.createClass({
   onShare: function(err) {
     if (!err) {
       this.hide();
-      this.refs.input.value = '';
+      this.setState({ filename: '' });
     }
   },
   shouldComponentUpdate: util.scuDlg,
@@ -117,7 +118,7 @@ var ExportDialog = React.createClass({
         <div className="modal-body">
           <div className="w-export-filename-row">
             <div className="input-group w-export-filename-group">
-              <input
+              <Input
                 ref="input"
                 value={state.filename}
                 onChange={self.filterFilename}
