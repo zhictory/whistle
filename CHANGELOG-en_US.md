@@ -1,5 +1,10 @@
 [中文](./CHANGELOG.md) · English
 
+## v2.10.17
+1. feat: merge upstream v2.10.16 (`createOperation` in `bin/api`, UI consistency tweaks, encoding and tunnel fixes).
+2. feat: built-in `whistle.proxy-badge` plugin that shows a proxy badge at the bottom-left of proxied pages.
+3. feat: published as `@zhictory/whistle` with the `w3` command and a built-in customized eruda (`whistle.inspect`).
+
 ## v2.10.16
 1. feat: Added the `createRule` method to `bin/api` for creating rules.
 2. refactor: Refined UI styles to enhance overall visual consistency.

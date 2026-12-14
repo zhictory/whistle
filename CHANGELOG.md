@@ -2,6 +2,11 @@
 
 中文 · [English](./CHANGELOG-en_US.md)
 
+## v2.10.17
+1. feat: 合并上游 v2.10.16（`bin/api` 新增 `createOperation`、界面样式调整、编码与隧道相关修复）。
+2. feat: 内置 `whistle.proxy-badge` 插件，代理请求时在页面左下角显示「代理中」徽标。
+3. feat: 以 `@zhictory/whistle` 发布，命令行工具为 `w3`，内置定制版 eruda（`whistle.inspect`）。
+
 ## v2.10.16
 1. feat: `bin/api` 增加 `createRule` 方法，用于创建规则。
 2. refactor: 调整界面样式，提升整体视觉一致性。

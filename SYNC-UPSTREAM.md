@@ -118,6 +118,9 @@ curl -s -x localhost:8900 http://example.com/ | grep -c __whistleProxyBadge  # �
 
 ```bash
 npm version patch --no-git-tag-version     # 或按约定手改
+# 缓存戳要同步（上游 Release 提交会改它，合并后必须自己再改一次）
+sed -i '' "s|js/index.js?v=[0-9.]*|js/index.js?v=$(node -p "require('./package.json').version")|" biz/webui/htdocs/index.html
+# CHANGELOG.md / CHANGELOG-en_US.md 加一条 vX.Y.Z
 npm run build:web
 npm pack --dry-run | grep -E "builtin_plugins|htdocs/js/index.js|total files"
 git add -A && git commit -m "chore: release v$(node -p "require('./package.json').version")"
